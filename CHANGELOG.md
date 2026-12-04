@@ -47,6 +47,12 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
+- `results.py`, `render.py` and `showcase.py` keep printing after they draw a magnitude.
+  On the image's VTK 9.3.1 a colour bar titled `|U|` went to VTK's MathText, which starts
+  its embedded Python interpreter and takes over `sys.stdout` and `sys.stderr` for the rest
+  of the process: `results.py --preset duct-flow` printed one of its six pictures and no
+  summary, and `render.py --fields U p` neither path, both exiting 0. Labels are now drawn
+  with FreeType; none of them is meant as TeX.
 - `cad_convert` reads an IGES file's unit the way OpenCASCADE scales it: by the units flag,
   and by the unit name only when the flag is 3 or empty. A file with flag 1 and the name `MM`
   was reported as millimetres and meshed as inches (#310). Two more IGES faults went with it:
